@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Portfolio | Black & Orange Theme</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Color Theme */
+    :root {
+      --primary: #FF6B00;
+      --primary-dark: #CC5500;
+      --primary-light: #FF8C2E;
+      --dark-bg: #0a0a0a;
+      --card-bg: #111111;
+      --border-color: #222222;
+      --text-muted: #aaaaaa;
+      --white: #ffffff;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 107, 0, 0.3);
+      padding: 1rem 0;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .logo span {
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .menu-btn {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      padding: 12px 32px;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--white);
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0a00 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,107,0,0.1) 0%, transparent 70%);
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero-content .highlight {
+      color: var(--primary);
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat h3 {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+    .stat p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-title span {
+      color: var(--primary);
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .service-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      transition: 0.3s;
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 30px rgba(255,107,0,0.1);
+    }
+    .service-card i {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .service-card p {
+      color: var(--text-muted);
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .portfolio-item {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: 0.3s;
+    }
+    .portfolio-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+    .portfolio-image {
+      height: 250px;
+      background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--primary);
+    }
+    .portfolio-info {
+      padding: 1.5rem;
+    }
+    .portfolio-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .portfolio-category {
+      color: var(--primary);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+    .portfolio-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Skills */
+    .skills-section {
+      background: var(--card-bg);
+      padding: 3rem;
+      border-radius: 16px;
+      margin: 3rem 0;
+    }
+    .skill-item {
+      margin-bottom: 1.5rem;
+    }
+    .skill-name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+    .skill-bar {
+      height: 10px;
+      background: #222;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .skill-progress {
+      height: 100%;
+      background: var(--primary);
+      width: 0;
+      border-radius: 10px;
+      transition: width 1s ease;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .testimonial-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+    .testimonial-card i {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+    .client-name {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--card-bg);
+      padding: 3rem;
+      border-radius: 16px;
+      margin: 3rem 0;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 20px;
+      background: #1a1a1a;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Footer */
+    footer {
+      background: #050505;
+      padding: 3rem 0 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+    }
+    .social-links {
+      margin-bottom: 1.5rem;
+    }
+    .social-links a {
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      margin: 0 1rem;
+      transition: 0.3s;
+    }
+    .social-links a:hover {
+      color: var(--primary);
+    }
+    .footer-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--dark-bg);
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--primary);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo">PORTFOLIO<span>+</span></div>
+    <div class="menu-btn" id="menuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>I'm <span class="highlight">Alex Morgan</span><br>Creative Developer & Designer</h1>
+      <p>Building exceptional digital experiences with modern technologies and creative design. 8+ years of delivering world-class solutions for global brands.</p>
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn-primary">View Work</a>
+        <a href="#contact" class="btn-outline">Hire Me</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>120+</h3>
+          <p>Projects Completed</p>
+        </div>
+        <div class="stat">
+          <h3>45+</h3>
+          <p>Happy Clients</p>
+        </div>
+        <div class="stat">
+          <h3>15+</h3>
+          <p>Global Awards</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="container">
+  <h2 class="section-title">My <span>Services</span></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <i class="fas fa-code"></i>
+      <h3>Web Development</h3>
+      <p>Modern, responsive websites and web applications using React, Vue, Angular, and Node.js.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-paint-brush"></i>
+      <h3>UI/UX Design</h3>
+      <p>User-centered design with beautiful interfaces that convert visitors into customers.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Mobile Apps</h3>
+      <p>Native and cross-platform mobile applications for iOS and Android.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-chart-line"></i>
+      <h3>SEO Optimization</h3>
+      <p>Advanced SEO strategies to boost your visibility and organic traffic.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-cloud"></i>
+      <h3>Cloud Solutions</h3>
+      <p>AWS, Azure, and Google Cloud integration for scalable applications.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-shield-alt"></i>
+      <h3>Cyber Security</h3>
+      <p>Security audits and implementation of best security practices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="container">
+  <h2 class="section-title">Recent <span>Projects</span></h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <div class="portfolio-image">
+        <i class="fas fa-shopping-cart"></i>
+      </div>
+      <div class="portfolio-info">
+        <h3>E-Commerce Platform</h3>
+        <div class="portfolio-category">Web Development</div>
+        <p>Full-featured e-commerce platform with payment integration and admin dashboard.</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-image">
+        <i class="fas fa-chart-bar"></i>
+      </div>
+      <div class="portfolio-info">
+        <h3>Analytics Dashboard</h3>
+        <div class="portfolio-category">Data Visualization</div>
+        <p>Real-time analytics dashboard with interactive charts and reports.</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-image">
+        <i class="fas fa-hospital"></i>
+      </div>
+      <div class="portfolio-info">
+        <h3>Healthcare App</h3>
+        <div class="portfolio-category">Mobile Development</div>
+        <p>Telemedicine platform connecting doctors with patients remotely.</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-image">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <div class="portfolio-info">
+        <h3>LMS Platform</h3>
+        <div class="portfolio-category">EdTech</div>
+        <p>Learning management system with video courses and certificates.</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-image">
+        <i class="fas fa-building"></i>
+      </div>
+      <div class="portfolio-info">
+        <h3>Corporate Website</h3>
+        <div class="portfolio-category">Web Design</div>
+        <p>Modern corporate website for a multinational company.</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-image">
+        <i class="fas fa-gamepad"></i>
+      </div>
+      <div class="portfolio-info">
+        <h3>Gaming Dashboard</h3>
+        <div class="portfolio-category">Game Development</div>
+        <p>Interactive gaming community platform with live tournaments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="container">
+  <h2 class="section-title">Technical <span>Skills</span></h2>
+  <div class="skills-section">
+    <div class="skill-item">
+      <div class="skill-name">
+        <span>HTML5/CSS3/JavaScript</span>
+        <span>95%</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" data-progress="95"></div>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">
+        <span>React.js / Next.js</span>
+        <span>90%</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" data-progress="90"></div>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">
+        <span>Node.js / Python</span>
+        <span>88%</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" data-progress="88"></div>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">
+        <span>UI/UX Design (Figma)</span>
+        <span>92%</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" data-progress="92"></div>
+      </div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-name">
+        <span>Database (MongoDB/PostgreSQL)</span>
+        <span>85%</span>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-progress" data-progress="85"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="container">
+  <h2 class="section-title">Client <span>Testimonials</span></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <i class="fas fa-quote-left"></i>
+      <p class="testimonial-text">"Outstanding work! Alex delivered our project ahead of schedule and exceeded our expectations. Highly recommended!"</p>
+      <p class="client-name">- Sarah Johnson, CEO TechCorp</p>
+    </div>
+    <div class="testimonial-card">
+      <i class="fas fa-quote-left"></i>
+      <p class="testimonial-text">"One of the most talented developers I've worked with. The attention to detail is amazing."</p>
+      <p class="client-name">- Michael Chen, Product Manager</p>
+    </div>
+    <div class="testimonial-card">
+      <i class="fas fa-quote-left"></i>
+      <p class="testimonial-text">"Great communication, professional approach, and outstanding technical skills. Will definitely hire again."</p>
+      <p class="client-name">- Emily Rodriguez, Founder</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container">
+  <h2 class="section-title">Get In <span>Touch</span></h2>
+  <div class="contact-form">
+    <form id="contactForm">
+      <div class="form-group">
+        <input type="text" id="name" placeholder="Your Name" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="email" placeholder="Your Email" required>
+      </div>
+      <div class="form-group">
+        <input type="text" id="subject" placeholder="Subject" required>
+      </div>
+      <div class="form-group">
+        <textarea id="message" placeholder="Your Message" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Send Message</button>
+      <p id="formMessage" style="margin-top: 1rem; color: var(--primary);"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p class="footer-text">&copy; 2026 Alex Morgan. All rights reserved. | Professional Portfolio</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinksMenu = document.getElementById('navLinks');
+  
+  menuBtn.addEventListener('click', () => {
+    navLinksMenu.classList.toggle('active');
+  });
+
+  // Close menu when clicking on a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinksMenu.classList.remove('active');
+    });
+  });
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Animate skill bars when they come into view
+  const skillBars = document.querySelectorAll('.skill-progress');
+  let skillsAnimated = false;
+
+  function animateSkills() {
+    if (skillsAnimated) return;
+    const skillsSection = document.querySelector('.skills-section');
+    if (!skillsSection) return;
+    const rect = skillsSection.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      skillBars.forEach(bar => {
+        const progress = bar.getAttribute('data-progress');
+        bar.style.width = progress + '%';
+      });
+      skillsAnimated = true;
+    }
+  }
+
+  window.addEventListener('scroll', animateSkills);
+  window.addEventListener('load', animateSkills);
+
+  // Contact Form Handler
+  const contactForm = document.getElementById('contactForm');
+  const formMessage = document.getElementById('formMessage');
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value;
+
+    if (name && email && subject && message) {
+      formMessage.textContent = 'Thank you! I will get back to you soon.';
+      formMessage.style.color = '#FF6B00';
+      contactForm.reset();
+      setTimeout(() => {
+        formMessage.textContent = '';
+      }, 3000);
+    } else {
+      formMessage.textContent = 'Please fill all fields.';
+      formMessage.style.color = '#ff4444';
+      setTimeout(() => {
+        formMessage.textContent = '';
+      }, 3000);
+    }
+  });
+
+  // Navbar background change on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(10, 10, 10, 0.98)';
+    } else {
+      nav.style.background = 'rgba(10, 10, 10, 0.95)';
+    }
+  });
+</script>
+
+</body>
+</html>
